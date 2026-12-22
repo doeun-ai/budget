@@ -551,7 +551,7 @@ function FundCard({ data, api }) {
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)">
       <span>${fs.nextIn ? `다음 입금 ${Number(fs.nextIn.date.slice(5, 7))}.${Number(fs.nextIn.date.slice(8))} +${fmt(fs.nextIn.amt)}` : ''}</span>
-      <button type="button" class="link" style="font-size:13px;padding:4px 0" onClick=${() => setAdj(fs.balance > 0 ? fs.balance : null)}>실제 잔액 맞추기</button>
+      <button type="button" class="link" style="font-size:13px;padding:4px 0" onClick=${() => setAdj(fs.balance > 0 ? fs.balance : undefined)}>실제 잔액 맞추기</button>
     </div>
     ${adj !== null && html`<${Sheet} title="실제 잔액 맞추기" onClose=${() => setAdj(null)} onSave=${() => {
       const diff = (adj || 0) - fs.balance;
